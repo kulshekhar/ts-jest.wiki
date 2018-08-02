@@ -5,6 +5,7 @@
 - [Incomplete `transform` in **Jest** options](#incomplete-transform-in-jest-options)
 - [Missing dependencies](#missing-dependencies)
 - [React : wrong line numbers](#react--wrong-line-numbers)
+- [TypeScript **paths (module-resolution)** and Jest **moduleNameMapper**](#typescript-paths-module-resolution-and-jest-modulenamemapper)
 
 ---
 
@@ -45,3 +46,23 @@ We use **Babel Jest** to hoist `jest.mock` calls and for coverage, so you'll mos
 ## React : wrong line numbers
 
 When using **React** 16 with **Node** version 8, you might see wrong line numbers for errors originating from `tsx` files. There's [an issue with more details on this](https://github.com/kulshekhar/ts-jest/issues/334).
+
+## TypeScript `paths` (module resolution) and Jest `moduleNameMapper`
+
+When using `TypeScript` **paths (module resolution)**, you will need to configure in `Jest` configuration **moduleNameMapper** to let Jest knows and resolve correctly your files. 
+
+For example:
+In your `tsconfig.json`, you define something like
+```
+"paths": {
+   "@core/*": ["app/core/*"],
+   ...
+}
+```
+Then in your Jest configuration `moduleNameMapper` you need to define:
+```
+"moduleNameMapper": {
+   "^@core/(.*)$": "<rootDir>/src/app/core/$1",
+   ...
+}
+```
